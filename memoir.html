@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Assistant</title>
+  <link rel="stylesheet" href="memoir.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand"><span data-logo=""></span><span data-name></span></div>
+      <button class="new-chat" id="newChat">+ New chat</button>
+      <nav class="history" id="history" aria-label="Chats"></nav>
+      <button class="theme" id="themeBtn">◐ Light / dark mode</button>
+    </aside>
+    <div class="scrim" id="scrim"></div>
+
+    <main class="main empty" id="main">
+      <header class="topbar">
+        <button id="menuBtn" aria-label="Open menu">☰</button>
+        <strong data-name></strong>
+      </header>
+      <div class="banner" id="banner" hidden></div>
+
+      <section class="welcome">
+        <span data-logo="lg"></span>
+        <h1 data-tagline></h1>
+        <p data-name class="muted"></p>
+      </section>
+
+      <section class="messages" id="messages" aria-live="polite"></section>
+
+      <form class="composer" id="composer">
+        <textarea id="input" rows="1" placeholder="Message your assistant…" aria-label="Message"></textarea>
+        <button id="send" type="submit" aria-label="Send" disabled>↑</button>
+      </form>
+
+      <div class="suggestions" id="suggestions"></div>
+    </main>
+  </div>
+
+  <script src="memoir.js"></script>
+  <script src="memoirapi.js"></script>
+  <script src="memoirstore.js"></script>
+  <script src="memoirapp.js"></script>
+</body>
+</html>
+//cd C:\Users\antonette\Downloads
+//python "import ollama.py" --web
