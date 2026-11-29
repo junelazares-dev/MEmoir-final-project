@@ -60,6 +60,7 @@ class AppConfig:
     backend: str = "ollama"
     model: str = "llama3.2"
     host: str = "http://localhost:11434"
+    api_key: str = field(default_factory=lambda: os.environ.get("OLLAMA_API_KEY", ""))
     temperature: float = 0.7
     max_history_messages: int = 20  # user+assistant messages kept (system prompt is extra)
     serve_web: bool = False
@@ -194,7 +195,8 @@ class OllamaBackend(ChatBackend):
         self.model = config.model
         self.temperature = config.temperature
         self.host = config.host
-        self.client = ollama.Client(host=config.host)
+        headers = {"Authorization": f"Bearer {config.api_key}"} if config.api_key else None
+        self.client = ollama.Client(host=config.host, headers=headers)
 
     def _translate(self, exc: Exception) -> BackendError:
         """Convert library-specific exceptions into our own."""
@@ -806,6 +808,7 @@ def parse_args() -> AppConfig:
         backend=args.backend,
         model=args.model,
         host=args.host,
+        api_key=defaults.api_key,
         temperature=args.temperature,
         serve_web=args.web,
         web_host=args.web_host,
