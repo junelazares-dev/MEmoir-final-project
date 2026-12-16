@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MEMOIR · Sign in</title>
+<meta name="theme-color" content="#36204f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="memoir-icon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:#f9f7fc; --field:#fff; --plum:#36204f; --ink:#36204f;
+    --muted:#77717f; --gold:#d9bd80; --button:#36204f;
+    color-scheme:light;
+  }
+  @media (prefers-color-scheme:dark) {
+    :root { --bg:#17111f; --field:#241b30; --ink:#eee8f6; --muted:#aaa2b5; --button:#5a3a7e; color-scheme:dark; }
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--bg); color:var(--ink); font-family:Inter,system-ui,sans-serif; }
+  .serif, h1, h2 { font-family:"Cormorant Garamond",Georgia,serif; font-weight:500; }
+
+  .page { display:grid; grid-template-columns:minmax(0,656px) minmax(0,1fr); gap:0; min-height:100vh; max-width:1440px; margin:0 auto; }
+
+  .left { display:flex; flex-direction:column; padding:34px 0 18px 24px; }
+  .logo { display:flex; align-items:center; gap:6px; margin:0 0 30px 38px; font:500 28px "Cormorant Garamond",Georgia,serif; }
+  .logo svg { width:34px; height:32px; fill:var(--ink); }
+
+  .panel { flex:1; display:flex; flex-direction:column; background:var(--plum); color:#fff; border-radius:24px; padding:56px 68px 36px 66px; }
+  .halo { width:260px; height:260px; border-radius:50%; background:rgba(255,255,255,.08); display:grid; place-items:center; margin:0 auto 26px; flex-shrink:0; }
+  .halo svg { width:80px; height:74px; fill:var(--gold); }
+  h1 { font-size:clamp(38px,4.1vw,58px); line-height:1.2; }
+  .lead { margin-top:28px; font-size:16px; line-height:1.55; }
+  .quote { margin-top:auto; padding-top:28px; border-top:1px solid rgba(255,255,255,.55); color:var(--gold); font:italic 400 23px "Cormorant Garamond",Georgia,serif; }
+  .lead + .quote { margin-top:auto; }
+  .tag { margin-top:32px; font-size:10px; letter-spacing:.02em; }
+
+  .right { display:flex; flex-direction:column; padding:200px 32px 30px clamp(32px,10vw,144px); }
+  form, .alt { width:100%; max-width:448px; }
+  h2 { font-size:44px; line-height:1.1; }
+  .sub { color:var(--muted); font-size:14px; margin:12px 0 38px; }
+  label { display:block; font-size:12px; font-weight:500; margin-bottom:10px; }
+  input { width:100%; height:54px; border:0; border-radius:10px; background:var(--field); color:var(--ink); font:14px Inter,system-ui,sans-serif; padding:0 16px; margin-bottom:20px; }
+  input::placeholder { color:var(--muted); }
+
+  .btn { border:0; border-radius:10px; background:var(--field); color:var(--ink); font:14px Inter,system-ui,sans-serif; min-height:46px; padding:0 18px; cursor:pointer; }
+  .btn:hover { filter:brightness(.97); }
+  .btn:focus-visible, input:focus-visible { outline:2px solid #8a63b8; outline-offset:2px; }
+  .forgot { display:block; margin:-12px 0 18px auto; }
+  .primary { width:100%; background:var(--button); color:#fff; }
+  .primary:hover { filter:brightness(1.15); }
+
+  .alt { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-top:14px; font-size:12px; color:var(--muted); }
+  .alt .create { width:320px; max-width:65%; }
+  a.create { display:grid; place-items:center; text-decoration:none; }
+  .askers { justify-content:flex-start; gap:32px; margin-top:12px; }
+  .status { min-height:20px; margin-top:14px; font-size:13px; max-width:448px; }
+  .legal { margin-top:auto; padding-top:32px; max-width:540px; margin-left:-44px; font-size:11px; line-height:1.55; color:var(--muted); }
+
+  @media (max-width:960px) {
+    .page { grid-template-columns:1fr; }
+    .left { padding:24px 16px 0; }
+    .logo { margin-left:0; }
+    .panel { padding:40px 28px 28px; }
+    .halo { width:180px; height:180px; }
+    .halo svg { width:58px; height:54px; }
+    .quote { margin-top:40px !important; }
+    .right { padding:48px 24px 28px; align-items:center; }
+    .legal { margin-left:0; }
+  }
+</style>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="butterfly" viewBox="0 0 54 50">
+    <path d="M25 26C12 28 0 13 1 3C3-3 19 3 25 26Z"/>
+    <path d="M29 26C42 28 54 13 53 3C51-3 35 3 29 26Z"/>
+    <path d="M25 29C14 25 3 32 5 41C8 52 26 53 25 29Z"/>
+    <path d="M29 29C40 25 51 32 49 41C46 52 28 53 29 29Z"/>
+  </symbol>
+</svg>
+
+<main class="page">
+  <div class="left">
+    <div class="logo"><svg aria-hidden="true"><use href="#butterfly"/></svg>MEMOIR</div>
+    <section class="panel">
+      <div class="halo"><svg aria-hidden="true"><use href="#butterfly"/></svg></div>
+      <h1>A little space.<br>A lifetime of you.</h1>
+      <p class="lead">Your thoughts, your days, your becoming.<br>Keep them close. Find them again.</p>
+      <p class="quote">“Some things are too meaningful to forget.”</p>
+      <p class="tag">PRIVATE BY DEFAULT &nbsp;·&nbsp; THOUGHTFULLY ASSISTED BY AI</p>
+    </section>
+  </div>
+
+  <div class="right">
+    <form id="signin">
+      <h2>Welcome back.</h2>
+      <p class="sub">Your memories have been waiting for you.</p>
+
+      <label for="email">Email address</label>
+      <input id="email" type="email" placeholder="youremail@example.com" autocomplete="email" required>
+
+      <label for="password">Password</label>
+      <input id="password" type="password" placeholder="••••••••••••" autocomplete="current-password" required>
+
+      <div class="options">
+        <label class="remember" for="remember">
+          <input id="remember" type="checkbox">
+          Remember me
+        </label>
+        <a class="btn forgot" href="forgot-password.html">Forgot password?</a>
+      </div>
+      <button type="submit" class="btn primary">Sign in</button>
+    </form>
+
+    <div class="alt">
+      <span>New to MEMOIR?</span>
+      <a class="btn create" href="registration.html">Create an account</a>
+    </div>
+    <p class="status" id="status" role="status"></p>
+
+    <p class="legal">The Letter of Wishes is a personal message expressing your wishes and preferences. It is not a legal will and does not constitute legal advice. It does not replace legally valid estate-planning documents.</p>
+  </div>
+</main>
+
+<script src="client.js"></script>
+<script>
+  const status = document.getElementById('status');
+  document.getElementById('signin').addEventListener('submit', async e => {
+    e.preventDefault();
+    const email = document.getElementById('email').value.trim().toLowerCase();
+    const password = document.getElementById('password').value;
+    status.textContent = 'Signing in…';
+    try {
+      await MemoirApi.request('/api/signin', {
+        method: 'POST',
+        body: JSON.stringify({ email, password, remember: document.getElementById('remember').checked })
+      });
+      window.location.href = 'dashboard.html';
+    } catch (error) {
+      status.textContent = error.message;
+    }
+  });
+</script>
+</body>
+</html>

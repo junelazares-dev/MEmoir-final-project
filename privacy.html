@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#36204f">
+  <title>MEMOIR · Privacy Policy</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="memoir-icon.svg" type="image/svg+xml">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-brand" href="signin.html" aria-label="MEMOIR sign in">
+      <svg viewBox="0 0 54 50" aria-hidden="true"><path d="M25 26C12 28 0 13 1 3C3-3 19 3 25 26Z"/><path d="M29 26C42 28 54 13 53 3C51-3 35 3 29 26Z"/><path d="M25 29C14 25 3 32 5 41C8 52 26 53 25 29Z"/><path d="M29 29C40 25 51 32 49 41C46 52 28 53 29 29Z"/></svg>
+      MEMOIR
+    </a>
+  </header>
+  <main class="site-main">
+    <article class="site-card">
+      <p class="site-eyebrow">Local prototype · draft notice</p>
+      <h1>Privacy Policy</h1>
+      <p>This page describes how this local prototype works; it is not a production privacy policy or legal advice. Do not enter real passwords or sensitive memories.</p>
+      <h2>Data stored on this computer</h2>
+      <p>Accounts, password hashes, profile details, collections, and memories are stored in the local <code>memoir.sqlite3</code> database. The database is not encrypted. Passwords are stored as hashes, not plain text. Anyone with access to this computer or database file may be able to access journal content.</p>
+      <p>Sign-in uses a signed browser session cookie. Choosing “Remember me” extends that cookie to 30 days; without it, the cookie is nonpersistent.</p>
+      <h2>When you use Memoir AI</h2>
+      <p>Before your first AI reflection, you are asked to acknowledge the limitations of Memoir AI. When you accept, the app stores the acceptance time with your account so it does not ask on every visit. When you ask a question, the backend sends that question and the title, date, and text of up to three recent memories marked “Allow Memoir AI” to Google Gemini. Collection questions use only opted-in memories in that collection; questions about one selected memory send only that opted-in memory. Memories without that setting are excluded by the backend.</p>
+      <p>When you request Guided Writing suggestions, your selected style (exploring feelings or receiving advice) and the idea you typed in that dialog are sent to Google Gemini. Your saved memories are not included. Suggestions are not saved unless you choose to insert one into your entry and save the memory.</p>
+      <h2>Legacy Access</h2>
+      <p>If you add a registered MEMOIR user as an asker, their account can view only the memories you explicitly select for them. The selected memory text, title, date, and your profile name are made available in their “Shared with me” view, either immediately or on the release date you set. This sharing is separate from Memoir AI access and does not send the memory to Gemini. You can change the selected memories, change or remove the release date, or revoke the asker to remove their future access.</p>
+      <h2>Other services and recovery</h2>
+      <p>The pages load fonts from Google Fonts. Password-reset links are printed to the local Python server console and expire after 15 minutes; this prototype does not send email.</p>
+      <h2>Prototype limits</h2>
+      <p>This app has no deployed hosting, production security review, encrypted database, or account deletion workflow. Use it only with fictional demo information.</p>
+      <p class="site-footer"><a href="dashboard.html?view=settings">Back to Settings</a><a href="terms.html">Terms of Service</a><a href="signin.html">Sign in</a></p>
+    </article>
+  </main>
+  <script src="client.js"></script>
+</body>
+</html>

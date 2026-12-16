@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MEMOIR · Diary editor</title>
+<meta name="theme-color" content="#36204f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="memoir-icon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f9f7fc;--card:#fff;--ink:#36204f;--muted:#77717f;--lilac:#e9e2f5;--soft:#f3eff8;--line:#e9e4f0;--btn:#36204f;--accent:#7650a8;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#17111f;--card:#211929;--ink:#eee8f6;--muted:#aaa2b5;--lilac:#3b2b52;--soft:#2a2034;--line:#382d45;--btn:#5a3a7e;--accent:#bfa0e8;color-scheme:dark}}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font:14px/1.5 Inter,system-ui,sans-serif}
+h1,h2,h3,.serif{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;line-height:1.2}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:2px solid #8b3cf0;outline-offset:2px}
+.app{display:grid;grid-template-columns:228px minmax(0,1fr);min-height:100vh}
+aside{background:var(--card);display:flex;flex-direction:column;padding:28px 16px 20px}
+.logo{display:flex;align-items:center;gap:8px;font-size:30px;margin:0 8px 40px}
+.bf{width:36px;height:33px;fill:var(--ink)}
+.cap,small{font-size:11px;color:var(--muted)}
+nav{display:flex;flex-direction:column;gap:22px;margin-top:14px}
+nav a,.settings{text-align:center;padding:12px;border-radius:12px}
+nav .on{background:var(--lilac)}
+.btn{display:inline-block;background:var(--btn);color:#fff;border-radius:12px;padding:12px 22px;text-align:center}
+nav .btn{margin-top:6px}
+.private{margin-top:200px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 18px}
+.private p{color:var(--muted);font-size:12px;margin-top:14px}
+.settings{margin:18px 0}
+.user{border-top:1px solid var(--line);padding:18px 10px 0}
+header{background:var(--card);height:87px;display:flex;justify-content:space-between;align-items:center;padding:0 126px 0 36px;border-bottom:1px solid var(--line);color:var(--muted);font-size:12px}
+.content{padding:28px 40px 40px;max-width:1212px}
+.date{color:var(--accent);font-size:11px}
+.hello{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:28px}
+h1{font-size:42px} h2{font-size:28px} h3{font-size:23px;margin:8px 0}
+.muted{color:var(--muted)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:28px;align-items:start}
+.box{background:var(--card);border-radius:18px}
+.prompt{background:var(--lilac);display:flex;justify-content:space-between;align-items:center;padding:20px 22px 16px}
+.prompt>.bf{margin-right:56px}
+.prompt h2{font-size:31px;margin:14px 0 4px}
+.light{background:var(--card);color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);margin:24px 0;padding:22px 26px;color:var(--muted);font-size:12px}
+.stats b{font:500 26px "Cormorant Garamond",Georgia,serif;color:var(--ink);margin-right:18px}
+.row{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.mems{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.mem{border:1px solid var(--line);padding:16px 22px 18px}
+.mem p{color:var(--muted);font-size:13px;margin-bottom:6px}
+.chip{display:inline-block;background:var(--lilac);color:var(--accent);border-radius:20px;padding:5px 26px;font-size:12px}
+.ai{padding:28px 22px 44px}
+.ai .title{display:flex;gap:10px;align-items:center;font-size:27px;margin-bottom:34px}
+.ai p{color:var(--muted);margin:14px 0 40px}
+.ai .btn{display:block}
+.ai .ask{background:var(--lilac);color:var(--ink);margin-bottom:14px}
+.note{background:var(--soft);padding:18px;margin-top:22px;font-size:13px}
+.note p{color:var(--muted);font-size:11px;margin-top:10px}
+@media (max-width:1100px){.cols{grid-template-columns:1fr}}
+@media (max-width:720px){
+.app{grid-template-columns:1fr} .private,.user,.cap{display:none} aside{padding:16px} .logo{margin-bottom:0}
+aside nav{gap:9px}
+header{height:52px;padding:0 20px} .content{padding:20px} .hello{flex-direction:column;align-items:flex-start}
+.mems,.stats{grid-template-columns:1fr} .prompt>.bf{display:none}
+}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,[contenteditable]:focus-visible{outline:2px solid #8b3cf0;outline-offset:2px}
+.hello{margin-bottom:24px}.hello .btn{color:#fff;padding:12px 40px}
+.hello-actions{display:flex;align-items:center;gap:10px}
+.delete-btn{background:#a83c52!important}
+.cols{grid-template-columns:minmax(0,1fr) 322px}
+.paper{border:1px solid var(--line);padding:22px 30px}
+.title-in{width:100%;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:500 36px "Cormorant Garamond",Georgia,serif;margin:6px 0}
+.entry-date{display:block;margin:4px 0 12px;border:0;background:transparent;color:var(--accent);font:11px Inter,system-ui,sans-serif}
+.entry-date::-webkit-calendar-picker-indicator{cursor:pointer}
+.methods{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin:8px 0 14px}
+.methods button{border:1px solid var(--line);border-radius:14px;padding:10px;font:500 20px "Cormorant Garamond",Georgia,serif}
+.methods i{display:block;font-style:normal;font-size:28px;color:#c9a55f}
+.methods small{display:block;font-family:Inter,sans-serif}
+.methods [aria-pressed=true]{background:var(--lilac);border-color:var(--accent)}
+.tools{display:flex;flex-wrap:wrap;gap:22px;background:var(--soft);border-radius:8px;padding:6px 10px}
+.tools button{min-width:32px;font-size:16px}
+#text{min-height:220px;font-size:15px;line-height:1.7;padding:10px 0 20px;border-bottom:1px solid var(--line)}
+#text ul,#text ol{padding-left:22px}
+.count{padding-top:14px}
+.side{padding:20px 18px;margin-bottom:18px;border:1px solid var(--line)}
+.side .cap{display:block;margin:20px 0 10px}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+#tag,#collection,select{width:100%;margin-top:14px;border:0;border-radius:10px;padding:10px;background:var(--soft);color:var(--ink);font:inherit}
+.collection-picker{position:relative}
+.collection-picker #collection{margin-bottom:0}
+.collection-options{position:absolute;top:calc(100% + 4px);right:0;left:0;z-index:20;max-height:220px;overflow:auto;border:1px solid var(--line);border-radius:10px;background:var(--card);box-shadow:0 12px 28px rgba(34,20,48,.15)}
+.collection-option{display:block;width:100%;padding:10px 12px;border:0;background:transparent;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.collection-option:hover,.collection-option:focus-visible{background:var(--lilac)}
+.collection-option.create{color:var(--accent);font-weight:500}
+.collection-options-empty{padding:10px 12px;color:var(--muted);font-size:12px}
+.legacy-asker-list{display:grid;gap:8px;margin-top:10px}
+.legacy-asker-choice{display:grid;grid-template-columns:18px minmax(0,1fr);gap:8px;align-items:start;padding:9px 10px;border-radius:10px;background:var(--soft);cursor:pointer}
+.legacy-asker-choice input{margin-top:3px;accent-color:var(--accent)}
+.legacy-asker-choice strong,.legacy-asker-choice small{display:block}
+.legacy-asker-choice strong{font-size:12px;font-weight:500}
+.legacy-asker-choice small,.legacy-access-empty{color:var(--muted);font-size:10px}
+.legacy-access-empty{margin-top:8px;line-height:1.5}
+.legacy-access-manage{display:inline-block;margin-top:10px;color:var(--accent);font-size:11px;text-decoration:underline}
+select{margin:0;background:var(--lilac)}
+.modes{display:flex;gap:6px;margin:8px 0 10px}
+.modes button{background:var(--lilac);border-radius:10px;padding:7px 14px}
+.modes [aria-pressed=true]{background:var(--btn);color:#fff}
+.tags .chip{display:flex;align-items:center;gap:8px;padding:5px 10px 5px 14px}
+.tag-remove{font-size:16px;line-height:1}
+.voice-status,.count{display:block;color:var(--muted)}
+.mode-actions{display:flex;gap:8px;margin-top:12px}
+.mode-actions button{background:var(--soft);border-radius:8px;padding:7px 10px;font-size:12px}
+.guided-dialog{width:min(640px,calc(100% - 32px));max-height:90vh;margin:auto;padding:26px;border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);box-shadow:0 24px 80px rgba(0,0,0,.24);overflow:auto}
+.guided-dialog::backdrop{background:rgba(22,16,30,.58);backdrop-filter:blur(2px)}
+.guided-head,.guided-actions,.guided-options{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.guided-head{margin-bottom:16px}
+.guided-head h2{margin-top:4px}
+.guided-close{width:36px;height:36px;border-radius:50%;background:var(--soft);font-size:24px}
+.guided-note,.guided-status{display:block;color:var(--muted);font-size:12px}
+.guided-note{margin-bottom:18px}
+.guided-dialog label{display:block;margin-bottom:8px}
+.guided-dialog textarea{display:block;width:100%;min-height:96px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--soft);color:var(--ink);font:inherit;resize:vertical}
+.guided-choice{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 14px;padding:0;border:0}
+.guided-choice legend{margin-bottom:8px}
+.guided-choice label{display:flex;align-items:center;gap:8px;margin:0}
+.guided-choice input{accent-color:var(--accent)}
+.guided-mode-note{display:block;margin:-6px 0 14px;color:var(--muted);font-size:12px}
+.guided-actions{justify-content:flex-start;flex-wrap:wrap;margin-top:12px}
+.guided-actions .btn,.guided-options .btn{border:0;padding:10px 16px}
+.guided-status{min-height:18px}
+.guided-results{display:grid;gap:12px;margin-top:20px}
+.guided-result{padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--soft)}
+.guided-result h3{margin:0 0 6px;font-size:20px}
+.guided-result p{white-space:pre-wrap;color:var(--muted)}
+.guided-options{justify-content:flex-start;flex-wrap:wrap}
+.guided-options .btn:not(:first-child){background:var(--lilac);color:var(--ink)}
+@media (max-width:1100px){.cols{grid-template-columns:1fr}}
+@media (max-width:720px){.methods{grid-template-columns:1fr}}
+</style>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="butterfly" viewBox="0 0 54 50">
+    <path d="M25 26C12 28 0 13 1 3C3-3 19 3 25 26Z"/>
+    <path d="M29 26C42 28 54 13 53 3C51-3 35 3 29 26Z"/>
+    <path d="M25 29C14 25 3 32 5 41C8 52 26 53 25 29Z"/>
+    <path d="M29 29C40 25 51 32 49 41C46 52 28 53 29 29Z"/>
+  </symbol>
+</svg>
+
+<div class="app">
+<aside>
+<div class="logo serif"><svg class="bf" aria-hidden="true"><use href="#butterfly"/></svg>MEMOIR</div>
+<span class="cap">YOUR PRIVATE SPACE</span>
+<nav><a href="dashboard.html">Dashboard</a><a href="dashboard.html?view=library">Memory library</a><a href="dashboard.html?view=collections">Collections</a><a href="dashboard.html?view=ai">Memoir AI</a><a class="btn" href="editor.html">+&nbsp; New memory</a></nav>
+<div class="private"><div class="serif">A space that’s only yours.</div><p>Private entries. Your control.<br>AI only with permission.</p></div>
+<a class="settings" href="dashboard.html?view=settings">Settings</a>
+<div class="user"><div id="sidebar-name">Your journal</div><small id="sidebar-email">Personal journal</small></div>
+</aside>
+<div>
+<header><span>Your journal &nbsp;/&nbsp; <a href="dashboard.html" class="muted">Dashboard</a> &nbsp;/&nbsp; Diary editor</span><span class="date">PRIVATE BY DEFAULT</span></header>
+<main class="content">
+<div class="hello"><div><span class="date">YOUR WORDS, YOUR PACE</span><h1>A new page, just for you.</h1></div><div class="hello-actions"><small id="state">Draft not saved yet</small><button class="btn delete-btn" id="delete" hidden>Delete</button><button class="btn" id="save">Save memory</button></div></div>
+<div class="cols">
+<section class="box paper">
+<input class="entry-date" id="entry-date" type="date" aria-label="Memory date">
+<input class="title-in" aria-label="Title" value="Untitled memory" placeholder="Give this memory a title">
+<span class="date">CAPTURE METHOD</span><br><small id="hint">Write, follow prompts, or speak.</small>
+<div class="methods"><button type="button" aria-pressed="true"><i aria-hidden="true">✎</i>Free Writing<small>Write freely</small></button><button type="button" aria-pressed="false"><i aria-hidden="true">📝</i>Guided Writing<small>Use prompts</small></button><button type="button" aria-pressed="false"><i aria-hidden="true">🎙</i>Voice-to-Text<small>Speak your thoughts</small></button></div>
+<small id="voice-status" class="voice-status" role="status"></small>
+<div class="tools"><button type="button" data-cmd="bold" aria-label="Bold"><b>B</b></button><button type="button" data-cmd="italic" aria-label="Italic"><i>I</i></button><button type="button" data-cmd="underline" aria-label="Underline"><u>U</u></button><button type="button" data-cmd="formatBlock" aria-label="Heading">H₁</button><button type="button" data-cmd="insertUnorderedList" aria-label="Bulleted list">≡</button><button type="button" data-cmd="insertOrderedList" aria-label="Numbered list">☷</button><button type="button" data-cmd="createLink" aria-label="Link">↗</button></div>
+<div id="text" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Diary entry"><p>Write freely. Speak your thoughts.</p></div>
+<small class="count" id="count"></small>
+</section>
+<div>
+<section class="box side"><h2>Make it yours</h2><span class="cap">TAGS</span><div class="tags" id="tags"></div><input id="tag" placeholder="+ Add tag, then press Enter" aria-label="Add tag"><span class="cap">COLLECTION</span><div class="collection-picker" id="collection-picker"><input id="collection" type="text" maxlength="40" placeholder="Type or choose a collection" aria-label="Collection name" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="collection-options" aria-haspopup="listbox" autocomplete="off"><div class="collection-options" id="collection-options" role="listbox" aria-label="Collection suggestions" hidden></div></div><span class="cap">AI ACCESS</span><label class="field-check" style="display:flex;gap:8px;margin-top:10px"><input id="ai-access" type="checkbox" style="accent-color:var(--btn)"> Allow Memoir AI to use this memory</label><span class="cap">LEGACY ACCESS · WHO CAN VIEW</span><p class="legacy-access-empty" id="legacy-access-description">Select registered askers who may view this memory.</p><div class="legacy-asker-list" id="legacy-asker-options"></div><a class="legacy-access-manage" href="dashboard.html?view=legacy">Manage Legacy Access Policy</a></section>
+<section class="box side"><h2>Writing modes</h2><div class="modes"><button type="button" aria-pressed="true" data-mode="verbatim">Verbatim</button><button type="button" aria-pressed="false" data-mode="light-fix">Light Fix</button><button type="button" aria-pressed="false" data-mode="review">Review</button></div><small id="mode" role="status">Verbatim · Preserve your exact words. No AI edits are applied.</small><div class="mode-actions" id="mode-actions" hidden></div></section>
+</div>
+</div>
+</main>
+</div>
+</div>
+<dialog class="guided-dialog" id="guided-dialog" aria-labelledby="guided-title">
+  <div class="guided-head">
+    <div><span class="date">GUIDED WRITING</span><h2 id="guided-title">Find a way into your story</h2></div>
+    <button class="guided-close" id="guided-close" type="button" aria-label="Close guided writing">×</button>
+  </div>
+  <p class="guided-note">Your selected style and idea are sent to Google Gemini when you generate suggestions. Existing diary entries are never included.</p>
+  <fieldset class="guided-choice" id="guided-choice">
+    <legend class="cap">WHAT WOULD HELP RIGHT NOW?</legend>
+    <label><input type="radio" name="guided-mode" value="feelings" checked> Explore what I feel</label>
+    <label><input type="radio" name="guided-mode" value="advice"> I’d like advice</label>
+  </fieldset>
+  <small class="guided-mode-note" id="guided-mode-note">A gentle question about your feelings, without advice.</small>
+  <label class="cap" for="guided-idea">YOUR IDEA <span>(OPTIONAL)</span></label>
+  <textarea id="guided-idea" maxlength="2000" placeholder="Leave blank for a fresh prompt, or describe the idea you want to explore."></textarea>
+  <div class="guided-actions">
+    <button class="btn" id="guided-generate" type="button">Get a feelings prompt</button>
+    <small class="guided-status" id="guided-status" role="status" aria-live="polite"></small>
+  </div>
+  <section class="guided-results" id="guided-results" hidden>
+    <div class="guided-result"><h3 id="guided-prompt-label">A question about what you feel</h3><p id="guided-prompt"></p></div>
+    <div class="guided-result"><h3>A starting idea, in your voice</h3><p id="guided-expansion"></p></div>
+    <div class="guided-options">
+      <button class="btn" id="guided-insert-prompt" type="button">Insert question</button>
+      <button class="btn" id="guided-insert-expansion" type="button">Insert starting idea</button>
+      <button class="btn" id="guided-inspiration" type="button">Use as inspiration</button>
+    </div>
+  </section>
+</dialog>
+<script src="client.js"></script>
+<script>
+const $=id=>document.getElementById(id), text=$('text');
+const data={memories:[],collections:[]};
+let legacyAskers=[];
+let profile={name:'',email:''};
+let memory=null;
+const today=new Date();
+let activeMode='verbatim';
+let recognition=null;
+let guidedRange=null;
+
+function localDate(date){
+  const d=new Date(date);
+  return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10);
+}
+function count(){
+  const n=(text.innerText.match(/\S+/g)||[]).length;
+  $('count').textContent=n+' words · '+Math.max(1,Math.ceil(n/200))+' min read';
+}
+function setUnsaved(){
+  $('state').textContent='Unsaved changes';
+}
+function setStatus(message){
+  $('state').textContent=message;
+}
+function renderLegacyAskers(){
+  const root=$('legacy-asker-options');
+  root.replaceChildren();
+  $('legacy-access-description').textContent=legacyAskers.length
+    ?'Only the people selected here may view this memory after any release date.'
+    :'No registered askers yet. Add people in your Legacy Access Policy.';
+  legacyAskers.forEach(asker=>{
+    const label=document.createElement('label');
+    label.className='legacy-asker-choice';
+    const checkbox=document.createElement('input');
+    checkbox.type='checkbox';
+    checkbox.value=asker.id;
+    checkbox.checked=Boolean(memory&&asker.memoryIds.includes(memory.id));
+    checkbox.addEventListener('change',setUnsaved);
+    const details=document.createElement('span');
+    const name=document.createElement('strong');
+    name.textContent=asker.name;
+    const email=document.createElement('small');
+    email.textContent=asker.email;
+    details.append(name,email);
+    label.append(checkbox,details);
+    root.append(label);
+  });
+}
+function closeCollectionOptions(){
+  const options=$('collection-options');
+  options.hidden=true;
+  $('collection').setAttribute('aria-expanded','false');
+}
+function selectCollection(name){
+  $('collection').value=name;
+  closeCollectionOptions();
+  setUnsaved();
+  $('collection').focus();
+}
+function renderCollectionOptions(filter=true){
+  const input=$('collection');
+  const list=$('collection-options');
+  const query=filter?input.value.trim().toLocaleLowerCase():'';
+  const matches=data.collections.filter(name=>!query||name.toLocaleLowerCase().includes(query));
+  list.replaceChildren();
+  function addOption(label,name,create){
+    const option=document.createElement('button');
+    option.type='button';
+    option.className='collection-option'+(create?' create':'');
+    option.setAttribute('role','option');
+    option.setAttribute('aria-selected','false');
+    option.textContent=label;
+    option.addEventListener('mousedown',event=>event.preventDefault());
+    option.addEventListener('click',()=>{
+      if(create)createCollectionOption(name);
+      else selectCollection(name);
+    });
+    option.addEventListener('keydown',event=>{
+      const options=[...list.querySelectorAll('.collection-option')];
+      const index=options.indexOf(option);
+      if(event.key==='ArrowDown'){
+        event.preventDefault();
+        options[Math.min(index+1,options.length-1)].focus();
+      }else if(event.key==='ArrowUp'){
+        event.preventDefault();
+        if(index===0)input.focus();
+        else options[index-1].focus();
+      }else if(event.key==='Escape'){
+        input.focus();
+        closeCollectionOptions();
+      }
+    });
+    list.append(option);
+  }
+  matches.forEach(name=>addOption(name,name,false));
+  const exists=data.collections.some(name=>name.toLocaleLowerCase()===query);
+  if(query&&!exists)addOption('Create "'+input.value.trim()+'"',input.value.trim(),true);
+  if(!list.childElementCount){
+    const empty=document.createElement('div');
+    empty.className='collection-options-empty';
+    empty.textContent='No collections yet. Type a name to create one.';
+    list.append(empty);
+  }
+  list.hidden=false;
+  input.setAttribute('aria-expanded','true');
+}
+async function createCollectionOption(name){
+  try{
+    const result=await MemoirApi.request('/api/collections',{
+      method:'POST',
+      body:JSON.stringify({name})
+    });
+    if(!data.collections.some(item=>item.toLocaleLowerCase()===result.name.toLocaleLowerCase())){
+      data.collections.push(result.name);
+      data.collections.sort((a,b)=>a.localeCompare(b,undefined,{sensitivity:'base'}));
+    }
+    $('collection').value=result.name;
+    setUnsaved();
+    renderCollectionOptions();
+    $('collection').focus();
+  }catch(error){
+    setStatus(error.message);
+  }
+}
+function sanitizeContent(html){
+  const wrapper=document.createElement('div');
+  wrapper.innerHTML=html;
+  const allowed=new Set(['P','BR','STRONG','B','EM','I','U','H3','UL','OL','LI','A']);
+  function clean(parent){
+    [...parent.childNodes].forEach(node=>{
+      if(node.nodeType!==Node.ELEMENT_NODE)return;
+      if(!allowed.has(node.tagName)){
+        node.replaceWith(...node.childNodes);
+        return;
+      }
+      const href=node.tagName==='A'?node.getAttribute('href'):null;
+      [...node.attributes].forEach(attribute=>node.removeAttribute(attribute.name));
+      if(node.tagName==='A'){
+        if(href&&/^https?:\/\//i.test(href)){
+          node.setAttribute('href',href);
+          node.setAttribute('target','_blank');
+          node.setAttribute('rel','noopener noreferrer');
+        }else{
+          node.replaceWith(...node.childNodes);
+          return;
+        }
+      }
+      clean(node);
+    });
+  }
+  clean(wrapper);
+  return wrapper.innerHTML;
+}
+function makeTag(name){
+  const chip=document.createElement('span');
+  chip.className='chip';
+  const label=document.createElement('span');
+  label.textContent=name;
+  const remove=document.createElement('button');
+  remove.type='button';
+  remove.className='tag-remove';
+  remove.setAttribute('aria-label','Remove tag '+name);
+  remove.textContent='×';
+  remove.addEventListener('click',()=>{chip.remove();setUnsaved()});
+  chip.append(label,remove);
+  $('tags').append(chip);
+}
+function insertText(value){
+  text.focus();
+  const selection=window.getSelection();
+  if(selection&&selection.rangeCount&&text.contains(selection.anchorNode)){
+    const range=selection.getRangeAt(0);
+    range.deleteContents();
+    const node=document.createTextNode(value);
+    range.insertNode(node);
+    range.setStartAfter(node);
+    range.collapse(true);
+    selection.removeAllRanges();
+    selection.addRange(range);
+  }else{
+    text.append(document.createTextNode(value));
+  }
+  text.dispatchEvent(new Event('input',{bubbles:true}));
+}
+function openGuidedWriting(){
+  const selection=window.getSelection();
+  guidedRange=selection&&selection.rangeCount&&text.contains(selection.anchorNode)
+    ?selection.getRangeAt(0).cloneRange()
+    :null;
+  $('guided-results').hidden=true;
+  $('guided-status').textContent='';
+  $('guided-dialog').showModal();
+  $('guided-idea').focus();
+}
+function insertGuidedText(value){
+  text.focus();
+  const selection=window.getSelection();
+  if(guidedRange&&text.contains(guidedRange.startContainer)){
+    selection.removeAllRanges();
+    selection.addRange(guidedRange);
+  }
+  insertText((text.innerText.trim()?'\n\n':'')+value+'\n');
+  guidedRange=null;
+  $('guided-dialog').close();
+  setStatus('Suggestion added. Edit it in your entry before saving.');
+}
+function guidedWritingMode(){
+  return document.querySelector('input[name="guided-mode"]:checked').value;
+}
+function updateGuidedMode(){
+  const advice=guidedWritingMode()==='advice';
+  $('guided-mode-note').textContent=advice
+    ?'Supportive, practical advice, plus a first-person starting idea.'
+    :'A gentle question about your feelings, without advice.';
+  $('guided-generate').textContent=advice
+    ?'Get advice'
+    :($('guided-idea').value.trim()?'Explore my feelings':'Get a feelings prompt');
+  $('guided-prompt-label').textContent=advice?'A gentle suggestion':'A question about what you feel';
+  $('guided-insert-prompt').textContent=advice?'Insert advice':'Insert question';
+  $('guided-results').hidden=true;
+  $('guided-status').textContent='';
+}
+function setMode(mode){
+  activeMode=mode;
+  document.querySelectorAll('.modes button').forEach(button=>{
+    button.setAttribute('aria-pressed',String(button.dataset.mode===mode));
+  });
+  const actions=$('mode-actions');
+  actions.replaceChildren();
+  actions.hidden=mode==='verbatim';
+  if(mode==='light-fix'){
+    $('mode').textContent='Local cleanup only · no AI service is connected.';
+    const apply=document.createElement('button');
+    apply.type='button';
+    apply.textContent='Clean spacing';
+    apply.addEventListener('click',()=>{
+      const walker=document.createTreeWalker(text,NodeFilter.SHOW_TEXT);
+      const nodes=[];
+      while(walker.nextNode())nodes.push(walker.currentNode);
+      nodes.forEach(node=>{node.textContent=node.textContent.replace(/[ \t]{2,}/g,' ').replace(/[ \t]+([,.;!?])/g,'$1')});
+      text.dispatchEvent(new Event('input',{bubbles:true}));
+    });
+    actions.append(apply);
+  }else if(mode==='review'){
+    $('mode').textContent='Review runs locally on this entry; it does not send your words anywhere.';
+    const review=document.createElement('button');
+    review.type='button';
+    review.textContent='Review draft';
+    review.addEventListener('click',()=>{
+      const words=(text.innerText.match(/\S+/g)||[]).length;
+      const sentences=(text.innerText.match(/[.!?]+(?=\s|$)/g)||[]).length;
+      $('mode').textContent=words
+        ? words+' words · '+sentences+' sentence'+(sentences===1?'':'s')+'. Review is local; no AI analysis is connected.'
+        : 'Add some writing before reviewing.';
+    });
+    actions.append(review);
+  }else{
+    $('mode').textContent='Verbatim · Preserve your exact words. No AI edits are applied.';
+  }
+}
+
+async function initializeEditor(){
+try{
+const state=await MemoirApi.request('/api/state');
+profile=state.user;
+data.memories=state.memories;
+data.collections=state.collections;
+const legacyState=await MemoirApi.request('/api/legacy/askers');
+legacyAskers=legacyState.askers;
+const memoryId=new URLSearchParams(window.location.search).get('id');
+memory=memoryId?data.memories.find(item=>item.id===memoryId):null;
+if(memoryId&&!memory){
+  setStatus('Memory not found.');
+  return;
+}
+const entryDate=$('entry-date');
+entryDate.value=memory?memory.date:localDate(today);
+$('sidebar-name').textContent=profile.name||'Your journal';
+$('sidebar-email').textContent=profile.email||'Local demo journal';
+document.querySelector('.title-in').value=memory?memory.title:'';
+if(memory){
+  text.innerHTML=sanitizeContent(memory.content||memory.text.split(/\n{2,}/).map(part=>'<p>'+part.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\n/g,'<br>')+'</p>').join(''));
+}
+$('collection').value=memory&&memory.collection?memory.collection:'Little things';
+renderLegacyAskers();
+const collectionInput=$('collection');
+const collectionPicker=$('collection-picker');
+collectionInput.addEventListener('focus',()=>renderCollectionOptions(false));
+collectionInput.addEventListener('input',()=>{
+  setUnsaved();
+  renderCollectionOptions();
+});
+collectionInput.addEventListener('keydown',event=>{
+  if(event.key==='Escape'){
+    closeCollectionOptions();
+  }else if(event.key==='ArrowDown'&&!$('collection-options').hidden){
+    event.preventDefault();
+    const option=$('collection-options').querySelector('.collection-option');
+    if(option)option.focus();
+  }else if(event.key==='Enter'&&!$('collection-options').hidden){
+    const option=$('collection-options').querySelector('.collection-option');
+    if(option){
+      event.preventDefault();
+      option.click();
+    }
+  }
+});
+collectionPicker.addEventListener('focusout',event=>{
+  if(!collectionPicker.contains(event.relatedTarget))closeCollectionOptions();
+});
+document.addEventListener('click',event=>{
+  if(!collectionPicker.contains(event.target))closeCollectionOptions();
+});
+$('ai-access').checked=memory?Boolean(memory.aiAllowed):false;
+if(memory)$('delete').hidden=false;
+(memory&&Array.isArray(memory.tags)?memory.tags:[]).forEach(makeTag);
+count();
+document.querySelector('.paper').addEventListener('input',()=>{count();setUnsaved()});
+document.querySelectorAll('.side input,.side select').forEach(input=>input.addEventListener('input',setUnsaved));
+document.querySelectorAll('[data-cmd]').forEach(b=>{
+  b.onmousedown=e=>e.preventDefault();
+  b.onclick=()=>{
+    const command=b.dataset.cmd;
+    let value=null;
+    if(command==='formatBlock')value='h3';
+    if(command==='createLink'){
+      const selected=String(window.getSelection()).trim();
+      if(!selected){setStatus('Select text to turn into a link');return}
+      value=window.prompt('Enter a web address (https://...)');
+      if(!value)return;
+      if(!/^https?:\/\//i.test(value)){setStatus('Links must start with http:// or https://');return}
+    }
+    text.focus();
+    document.execCommand(command,false,value);
+    text.dispatchEvent(new Event('input',{bubbles:true}));
+  };
+});
+document.querySelectorAll('.methods button').forEach((button,index)=>{
+  button.addEventListener('click',()=>{
+    document.querySelectorAll('.methods button').forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
+    if(index===0){
+      $('hint').textContent='Write freely. Follow your thoughts wherever they lead.';
+      $('voice-status').textContent='';
+      return;
+    }
+    if(index===1){
+      $('hint').textContent='Generate a fresh prompt or expand an idea with AI.';
+      openGuidedWriting();
+      return;
+    }
+    const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+    if(!SpeechRecognition){
+      $('voice-status').textContent='Speech recognition is not available in this browser. You can still type your memory.';
+      return;
+    }
+    if(recognition){
+      recognition.stop();
+      return;
+    }
+    recognition=new SpeechRecognition();
+    recognition.lang=navigator.language||'en-US';
+    recognition.interimResults=false;
+    recognition.onstart=()=>{$('voice-status').textContent='Listening… Select Voice-to-Text again to stop.'};
+    recognition.onresult=event=>{
+      const transcript=Array.from(event.results).map(result=>result[0].transcript).join(' ');
+      if(transcript)insertText((text.innerText.trim()?' ':'')+transcript);
+    };
+    recognition.onerror=event=>{
+      $('voice-status').textContent=event.error==='not-allowed'
+        ?'Microphone access was denied. Allow microphone access or type your memory.'
+        :'Speech recognition stopped: '+event.error;
+    };
+    recognition.onend=()=>{
+      recognition=null;
+      if($('voice-status').textContent==='Listening… Select Voice-to-Text again to stop.')$('voice-status').textContent='Voice capture finished.';
+    };
+    recognition.start();
+  });
+});
+$('guided-close').addEventListener('click',()=>$('guided-dialog').close());
+$('guided-idea').addEventListener('input',()=>{
+  updateGuidedMode();
+});
+document.querySelectorAll('input[name="guided-mode"]').forEach(radio=>radio.addEventListener('change',updateGuidedMode));
+$('guided-generate').addEventListener('click',async()=>{
+  const button=$('guided-generate');
+  button.disabled=true;
+  $('guided-choice').disabled=true;
+  $('guided-idea').disabled=true;
+  $('guided-status').textContent='Preparing suggestions…';
+  $('guided-results').hidden=true;
+  try{
+    const suggestions=await MemoirApi.request('/api/ai/guided-writing',{
+      method:'POST',
+      body:JSON.stringify({
+        idea:$('guided-idea').value.trim(),
+        mode:guidedWritingMode()
+      })
+    });
+    $('guided-prompt').textContent=suggestions.writing_prompt;
+    $('guided-expansion').textContent=suggestions.expanded_idea;
+    $('guided-results').hidden=false;
+    $('guided-status').textContent='Choose what to do with these suggestions.';
+  }catch(error){
+    $('guided-status').textContent=error.message;
+  }finally{
+    button.disabled=false;
+    $('guided-choice').disabled=false;
+    $('guided-idea').disabled=false;
+  }
+});
+$('guided-insert-prompt').addEventListener('click',()=>{
+  insertGuidedText($('guided-prompt').textContent);
+});
+$('guided-insert-expansion').addEventListener('click',()=>{
+  insertGuidedText($('guided-expansion').textContent);
+});
+$('guided-inspiration').addEventListener('click',()=>{
+  guidedRange=null;
+  $('guided-dialog').close();
+  setStatus('Suggestion used as inspiration; nothing was inserted.');
+});
+document.querySelectorAll('.modes button').forEach(button=>button.addEventListener('click',()=>setMode(button.dataset.mode)));
+$('tag').addEventListener('keydown',event=>{
+  if(event.key!=='Enter')return;
+  event.preventDefault();
+  const value=event.currentTarget.value.trim();
+  if(!value)return;
+  const exists=[...$('tags').querySelectorAll('.chip span')].some(label=>label.textContent.toLowerCase()===value.toLowerCase());
+  if(exists){setStatus('That tag is already on this memory');return}
+  makeTag(value);
+  event.currentTarget.value='';
+  setUnsaved();
+});
+$('save').onclick=async()=>{
+  const title=document.querySelector('.title-in').value.trim();
+  const body=text.innerText.trim();
+  if(!title||!entryDate.value||!body){
+    setStatus('Add a title, date, and a few words before saving');
+    return;
+  }
+  const collection=$('collection').value.trim();
+  const tags=[...$('tags').querySelectorAll('.chip span')].map(label=>label.textContent.trim()).filter(Boolean);
+  const saved={
+    title,
+    date:entryDate.value,
+    text:body,
+    content:sanitizeContent(text.innerHTML),
+    collection,
+    tags,
+    aiAllowed:$('ai-access').checked,
+    legacyAskerIds:[...document.querySelectorAll('#legacy-asker-options input:checked')].map(input=>Number(input.value))
+  };
+  try{
+    const url=memory?'/api/memories/'+encodeURIComponent(memory.id):'/api/memories';
+    await MemoirApi.request(url,{
+      method:memory?'PUT':'POST',
+      body:JSON.stringify(saved)
+    });
+  }catch(error){
+    setStatus(error.message);
+    return;
+  }
+  setStatus('Memory saved');
+  window.setTimeout(()=>{window.location.href='dashboard.html?view=library'},250);
+};
+$('delete').onclick=async()=>{
+  if(!memory||!window.confirm('Delete this memory?'))return;
+  try{
+    await MemoirApi.request('/api/memories/'+encodeURIComponent(memory.id),{method:'DELETE'});
+  }catch(error){
+    setStatus(error.message);
+    return;
+  }
+  window.location.href='dashboard.html?view=library';
+};
+}catch(error){
+  if(error.status===401){
+    window.location.replace('signin.html');
+    return;
+  }
+  setStatus(error.message);
+}
+}
+
+initializeEditor();
+</script>
+</body>
+</html>
