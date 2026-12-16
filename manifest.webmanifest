@@ -1,0 +1,18 @@
+{
+  "name": "MEMOIR",
+  "short_name": "MEMOIR",
+  "description": "A private space for your memories.",
+  "start_url": "/signin.html",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f9f7fc",
+  "theme_color": "#36204f",
+  "icons": [
+    {
+      "src": "/memoir-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
